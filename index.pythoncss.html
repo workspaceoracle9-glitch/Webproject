@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+
+    <h1> Clients Account Information <span id="smart"> </span> </h1>
+    <br>
+    <img src="VR Headset-Photoroom (1).png" alt="" width="300px">
+
+   <h1 id="chika"></h1>
+
+    <script>
+let userAccount = {
+    firstName: "Michael",
+    lastName: "Obinna",
+    acNumber: 26485869666,
+    isActive: true,
+    fullName: function() {
+        return this.firstName  + " " + this.lastName
+    } 
+}
+document.getElementById("chika").innerHTML = 
+` Hello Mr. ${userAccount.firstName}.
+<hr>
+Full Name: ${userAccount.fullName()} <br>
+Account Number: ${userAccount.acNumber}
+
+`
+    </script>
+</body>
+</html>

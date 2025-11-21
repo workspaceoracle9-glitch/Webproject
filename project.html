@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+       .hd {
+        border-left: 4px solid green;
+        padding-left: 10px;
+       }
+
+       #acc {
+        font-size: 22px;
+        font-weight: 800;
+        padding: 15px 15px;
+        color: darkolivegreen;
+        box-shadow: 1px 10px 30px rgba(0, 0, 0, 0.167);
+        border-radius: 15px;
+        width: 400px;
+        line-height: 50px;
+       }
+      
+
+       #control {
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        margin-top: 30px;
+        font-size: 25px;
+        font-weight: 800;
+        padding: 15px 15px;
+        color: darkolivegreen;
+        box-shadow: 1px 10px 30px rgba(0, 0, 0, 0.167);
+        border-radius: 15px;
+        width: 400px;
+        line-height: 50px;
+       }
+
+       .btn {
+        border: none;
+        padding: 11px 18px;
+        border-radius: 10px;
+        font-weight: 600;
+        color: rgb(7, 176, 176);
+        box-shadow: 5px 5px 30px rgba(4, 249, 233, 0.148);
+       }
+
+
+       .btn:hover {
+        background-color: rgb(97, 247, 247);
+        color: white;
+       }
+
+       #trans {
+       display: none;
+        margin-top: 30px;
+        height: 200px;
+        font-size: 23px;
+        font-weight: 800;
+        padding: 15px 15px;
+        color: darkolivegreen;
+        box-shadow: 1px 10px 30px rgba(0, 0, 0, 0.167);
+        border-radius: 15px;
+        width: 400px;
+        line-height: 35px;
+        
+       }
+
+    </style>
+    
+<h1 class="hd">Online Banking Portal</h1>
+<div id="acc">
+    Account Balance: ₦<span id="balance"></span> <br>
+    Account Name: Charles Egwuatu <br>
+    Account Number: 2044582043 <br>
+    Bank Verification Number:2028513764
+</div>
+
+<div id="control">
+    <button class="btn" onclick="showTrans()">Transfer</button>
+    <button class="btn">Buy Airtime</button>
+    <button class="btn">Account History</button>
+    <button class="btn">Data Purchase</button>
+
+</div>
+
+<div id="trans">
+   <input type="number" placeholder="Account Number">
+   <input type="text" placeholder="Account Name" id="recName"> <br>
+   <select name="banks" id="banks"> 
+    <option value="access">Access Bank</option>
+    <option value="uba">UBA Bank</option>
+    <option value="first">First Bank</option>
+    <option value="Zenith">Zenith Bank</option>
+    </select> <br>
+    <input type="number" placeholder="Amount" id="amount">
+    <button class="send" onclick="trans()">Send Money</button>
+    <h6 id="success"></h6>
+
+</div>
+
+<script>
+let account = {
+    accBalance: 10000,
+    fName: "Charles",
+    lName: "Egwuatu",
+    bvn: 2028513764,
+    fullName: function() {
+return this.fName + this.lName
+
+    }
+}
+
+updatedBalance()
+
+function showTrans() {
+    document.getElementById('trans').style.display = "inline-block"
+}
+
+function trans() {
+let recName = document.getElementById('recName').value;
+let transAmount = parseFloat(document.getElementById('amount').value);
+account.accBalance -= transAmount
+document.getElementById('success').innerHTML = 
+`${transAmount} was successful transferred to ${recName}`
+updatedBalance()
+}
+
+function updatedBalance() {
+    document.getElementById('balance').innerHTML = 
+    Intl.NumberFormat('en-US').format(account.accBalance)
+}
+</script>
+
+</body>
+</html>

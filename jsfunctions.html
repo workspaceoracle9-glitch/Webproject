@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+    <h1> Currency Conversion</h1> <br>
+    <img src="For Model-Photoroom.png" alt="" width="500px"> <br>
+    <input type="text" id="usd"> <button onclick="usdconvert()">Convert</button> <br>
+    <h3>Rate: <span id="smart"></span></h3>
+
+
+    <script>
+
+let dollar;
+let naira;
+
+function usdconvert() {
+   dollar = document.getElementById('usd').value;
+   naira = 1600
+   let result = dollar * naira
+
+
+   document.getElementById('smart').innerHTML = result
+
+
+}
+
+
+
+
+    </script>
+
+</body>
+</html>

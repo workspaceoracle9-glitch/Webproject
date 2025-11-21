@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<style>
+
+    
+#btnContainer {
+font-size: 20px;
+font-weight: 600;
+padding: 15px 15px;
+color: chocolate;
+box-shadow: 10px 10px 10px green;
+border-radius: 10px;
+line-height: 50px;
+background-color: cadetblue;
+
+}
+
+#transContainer {
+
+    background-color: yellow;
+    width: 300px;
+    padding: 10px;
+    line-height: 30px;
+    border-radius: 10px;
+    box-shadow: 10px 30px;
+}
+
+.button {
+    border: 0;
+    padding: 10px 19px;
+    margin: 10px;
+    font-weight: 700;
+    background-color: aquamarine;
+    border-radius: 10px;
+}
+
+    #acContainer {
+    border: 0px;
+    padding: 13px 19px;
+    margin: 10px;
+    font-weight: 700;
+    background-color: aquamarine;
+    border-radius: 10px;
+
+}
+
+    
+</style>
+    
+<h1> Zenith Online Banking</h1>
+
+<div btnContainer> 
+<button>Transfer</button>
+<button onclick="showTransBTN()">Add Money</button> 
+<button>History</button>
+
+</div>
+
+<div id="acContainer">
+Account Balance: <span id="acBalance"></span><br>
+Account Name: <span id="acName"></span><br>
+Account Number: <span id="acNumber"></span><br>
+BVN: <span id="bvnNumber"></span><br>
+</div>
+
+<div id="transContainer">
+<input type="number" placeholder="Account Number"> <br>
+<input type="text" placeholder="Account Name" id="acName"> <br>
+<select name="bank" id="bank">
+<option value="first">First Bank</option>
+<option value="uba">UBA Bank</option>
+<option value="union">Union Bank</option>
+</select> <br>
+
+<input type="number" id="amount" placeholder="Amount"> <br>
+<button onclick="trans()" class="button">Transfer</button>
+<h5 id="success"></h5>
+</div>
+
+
+<script>
+let account = {
+    accBalance: JSON.parse(localStorage.getItem("account")).accBalance,
+    accName: JSON.parse(localStorage.getItem("account")).accName,
+    accNumber: JSON.parse(localStorage.getItem("account")).accNumber,
+    bvn: JSON.parse(localStorage.getItem("account")).bvn,
+}
+
+
+let accountBalance = document.getElementById('acBalance');
+let accountName = document.getElementById('acName');
+let accountNumber = document.getElementById('acNumber');
+let accountBVN = document.getElementById('bvnNumber');
+let transAmount;
+updatedAccount()
+
+
+function trans() {
+transAmount = parseFloat(document.getElementById('amount').value)
+account.accBalance -= transAmount
+updatedAccount()
+}
+
+
+function updatedAccount() {
+    accountBalance.innerHTML = "$" + Intl.NumberFormat('en-US').format(account.accBalance)
+    accountName.innerHTML = account.accName
+    accountNumber.innerHTML = account.accNumber
+    accountBVN.innerHTML = account.bvn
+}
+</script>
+</body>
+</html>

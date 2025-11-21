@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=mobile_code" />
+      <style>
+      .service-card {
+            perspective: 1000px;
+            height: 400px;
+        }
+
+        .service-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .service-card:hover .service-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .service-card-front,
+        .service-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .service-card-front {
+            background: linear-gradient(45deg, #6b6567, #0d090c);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 2rem;
+        }
+
+        .service-card-back {
+            background: rgb(57, 72, 61);
+            color: #1f2937;
+            transform: rotateY(180deg);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background: rgba(186, 6, 6, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .feature-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .hover-lift {
+            transition: transform 0.2s;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-5px);
+        }
+
+        body {
+            background: linear-gradient(135deg, rgb(168, 147, 169));
+            padding-top: 50px;
+        }
+        
+
+.product-card {
+            border: 1px solid #ddd;
+            border-radius: 0.375rem;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s;
+            text-align: center;
+        }
+        .product-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .product-card-body {
+            padding: 1rem;
+        }
+        .pagination {
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .hero-1 {
+            height: 100vh;
+            background-color:#E3E8F1;
+        }
+        #image-container {
+            width: 100%;
+            max-width: 500px;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        
+        </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container-fluid bg-white">
+      <a class="navbar-brand" href="#">Oracle <span>Digital</span></a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 nav align-items-center mt-4">
+          <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="#">Home</a>
+          </li>
+          <list class="nav-item">
+            <a class="nav-link" aria-current="page" href="About.html">About</a>
+          </list>
+          <list class="nav-item">
+            <a class="nav-link" aria-current="page" href="services.html">Skills</a>
+          </list>
+          <list class="nav-item">
+            <a class="nav-link" aria-current="page" href="#">Projects</a>
+          </list>
+          <list class="nav-item">
+            <a class="nav-link" aria-current="page" href="#">Contact</a>
+          </list>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+          <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- This is Hero Section -->
+  <section id="hero-1" class="hero-1 d-flex align-items-center justify-content-end text-white">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-dark">
+          <p class="text-secondary fw-bold">Hi There</p>
+          <h2 class="hero-title fw-bold text-info bordered"> I'm Obinna Egwuatu (Oracle)</h2>
+          <p class="hero-description p-2 text-secondary">Software Engineering | Full-Stack Developer | UI/UX Designer Base in Lagos
+            Nigeria. I'm a passionate software engineering student at the
+          School of Entrepreneurship and Digital Innovation, Nwafor Orizu College of Education, Nsugbe</p>
+          <a href="#" class="btn btn-primary btn-lg">Get Started</a>
+        </div>
+        <div class="col-md-6" id="image-container">
+          <img src="picture.jpg" alt="" class="img-fluid hero-image ">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us-->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <img src="black benz.jpg" class="img-fluid rounded shadow" alt="About Us">
+        </div>
+        <div class="col-lg-6">
+          <h2 class="fw-bold mb-4">About Me</h2>
+          <p class="lead text-muted mb-4">I'm a passionate software engineering student at the School of
+            Entrepreneurship and Digital Innovation, Nwafor Orizu
+            College of Education, Nsugbe. My journey in technology began with a curiosity about how digital solutions
+            can transform
+            businesses and improve user experiences.</p>
+          <p class="mb-4">I specialize in full-stack web development, creating responsive and user-friendly
+            applications. With a strong foundation
+            in both front-end and back-end technologies, I build solutions that are not only functional but also
+            aesthetically
+            pleasing.</p>
+          <p class="mb-4">My interest in UI/UX design complements my development skills, allowing me to create seamless
+            digital experiences from
+            concept to implementation. I believe that great design and clean code go hand in hand to create impactful
+            digital
+            products.</p>
+          <div class="row text-center">
+            <div class="col-4">
+              <h4 class="fw-bold text-primary">100+</h4>
+              <small class="text-muted">Projects</small>
+            </div>
+            <div class="col-4">
+              <h4 class="fw-bold text-primary">50+</h4>
+              <small class="text-muted">Clients</small>
+            </div>
+            <div class="col-4">
+              <h4 class="fw-bold text-primary">3+</h4>
+              <small class="text-muted">Years</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--My Services Section-->
+  <section>
+    <div class="bg-light">
+      <div class="container py-5">
+        <div class="row text-center mb-4">
+          <div class="col-lg-8 mx-auto">
+            <h1 class="display-4 fw-bold">My Service</h1>
+            <p class="lead text-muted ">Discover our range of innovative solutions designed to help your business
+              grow</p>
+          </div>
+        </div>
+
+        <div class="row g-4 px-4">
+          <div class="col-lg-4 bg-info">
+            <div class="card service-card shadow-sm h-100 p-4">
+              <div class="icon-circle gradient-footer mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" class="bi bi-laptop"
+                  viewBox="0 0 16 16">
+                  <path
+                    d="M13.5 3a.5.5 0 0 1 .5.5V11H2V3.5a.5.5 0 0 1 .5-.5zm-11-1A1.5 1.5 0 0 0 1 3.5V12h14V3.5A1.5 1.5 0 0 0 13.5 2zM0 12.5h16a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 12.5" />
+                </svg>
+              </div>
+              <h4 class="mb-3">Software Engineering</h4>
+              <a href="">Version Control (Git)</a>
+              <a href="">Software Development Lifecycle</a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 bg-info">
+            <div class="card service-card shadow-sm h-100 p-4">
+              <div class="icon-circle gradient-footer mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="124" fill="white" class="bi bi-graph-up"
+                  viewBox="0 0 16 16">
+                  <path
+                    d="M0 0h1v15h15v1H0zm14.817 3.113a.5.5 0 0 1 .07.704l-4.5 5.5a.5.5 0 0 1-.74.037L7.06 6.767l-3.656 5.027a.5.5 0 0 1-.808-.588l4-5.5a.5.5 0 0 1 .758-.06l2.609 2.61 4.15-5.073a.5.5 0 0 1 .704-.07Z" />
+                </svg>
+              </div>
+              <h4 class="mb-3">Software Development</h4>
+              <a href="">HTML5, CSS3, JavaScript</a>
+              <a href="">React.js & Vue.js</a>
+            </div>
+          </div>
+
+          <div class="col-lg-4 bg-info">
+            <div class="card service-card shadow-sm h-100 p-4">
+              <div class="icon-circle gradient-custom mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" class="bi bi-shield-check"
+                  viewBox="0 0 16 16">
+                  <path
+                    d="M5.338 1.59a61.44 61.44 0 0 0-2.837.856.481.481 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.725 10.725 0 0 0 2.287 2.233c.346.244.652.42.893.533.12.057.218.095.293.118a.55.55 0 0 0 .101.025.615.615 0 0 0 .1-.025c.076-.023.174-.061.294-.118.24-.113.547-.29.893-.533a10.726 10.726 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.775 11.775 0 0 1-2.517 2.453 7.159 7.159 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7.158 7.158 0 0 1-1.048-.625 11.777 11.777 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 62.456 62.456 0 0 1 5.072.56z" />
+                  <path
+                    d="M10.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0z" />
+                </svg>
+              </div>
+              <h4 class="mb-3">UI/UX Design</h4>
+              <a href="">Responsive Web Design</a>
+              <a href="">Visual Design & Branding</a>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+
+
+  <!-- Projects Offer-->
+  <section class="progress-section py-5">
+    <div class="container">
+      <h2 class="text-center mb-5">Our Skills</h2>
+      <div class="row">
+        <div class="col-md-6 mb-4">
+          <h5>Web Design</h5>
+          <div class="progress" style="height: 10px;">
+            <div class="progress-bar bg-primary" role="progressbar" style="width: 90%;" aria-valuenow="90"
+              aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+          <small class="text-muted">90% Complete</small>
+        </div>
+        <div class="col-md-6 mb-4">
+          <h5>Graphic Design</h5>
+          <div class="progress" style="height: 10px;">
+            <div class="progress-bar bg-success" role="progressbar" style="width: 75%;" aria-valuenow="75"
+              aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+          <small class="text-muted">75% Complete</small>
+        </div>
+        <div class="col-md-6 mb-4">
+          <h5>UI/UX Design</h5>
+          <div class="progress" style="height: 10px;">
+            <div class="progress-bar bg-info" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0"
+              aria-valuemax="100"></div>
+          </div>
+          <small class="text-muted">80% Complete</small>
+        </div>
+        <div class="col-md-6 mb-4">
+          <h5>Mobile App Development</h5>
+          <div class="progress" style="height: 10px;">
+            <div class="progress-bar bg-warning" role="progressbar" style="width: 85%;" aria-valuenow="85"
+              aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+          <small class="text-muted">85% Complete</small>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Footer Section -->
+  <section>
+    <footer class="gradient-footer fw-bold py-5 bg-light mt-4">
+      <div class="container">
+        <div class="row g-4">
+          <!-- Company Info -->
+          <div class="col-lg-4">
+            <h5 class="fw-bold mb-3">Oracle Money Ltd</h5>
+            <p class="opacity-75">Creating beautiful digital experiences with modern design solutions for forward-thinking
+              companies.</p>
+            <div class="d-flex gap-2 mt-4">
+              <a href="#" class="social-icon">
+                <svg width="18" height="18" fill="white" viewBox="0 0 24 24">
+                  <path
+                    d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+                </svg>
+              </a>
+              <a href="#" class="social-icon">
+                <svg width="18" height="18" fill="white" viewBox="0 0 24 24">
+                  <path
+                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                </svg>
+              </a>
+              <a href="#" class="social-icon">
+                <svg width="18" height="18" fill="white" viewBox="0 0 24 24">
+                  <path
+                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+    
+          <!-- Quick Links -->
+          <div class="col-lg-2 col-md-4">
+            <h6 class="fw-bold mb-3">Quick Links</h6>
+            <ul class="list-unstyled">
+              <li class="mb-2"><a href="#" class="footer-link">About Us</a></li>
+              <li class="mb-2"><a href="#" class="footer-link">Services</a></li>
+              <li class="mb-2"><a href="#" class="footer-link">Portfolio</a></li>
+              <li class="mb-2"><a href="#" class="footer-link">Contact</a></li>
+            </ul>
+          </div>
+    
+          <!-- Resources -->
+          <div class="col-lg-2 col-md-4">
+            <h6 class="fw-bold mb-3">Resources</h6>
+            <ul class="list-unstyled">
+              <li class="mb-2"><a href="#" class="footer-link">Blog</a></li>
+              <li class="mb-2"><a href="#" class="footer-link">Documentation</a></li>
+              <li class="mb-2"><a href="#" class="footer-link">Support</a></li>
+              <li class="mb-2"><a href="#" class="footer-link">Privacy Policy</a></li>
+            </ul>
+          </div>
+    
+          <!-- Newsletter -->
+          <div class="col-lg-4">
+            <h6 class="fw-bold mb-3">Newsletter</h6>
+            <p class="opacity-75">Stay updated with our latest news and updates.</p>
+            <div class="input-group mt-3">
+              <input type="email" class="form-control newsletter-input" placeholder="Enter your email">
+              <button class="btn btn-light px-4" type="button">Subscribe</button>
+            </div>
+          </div>
+        </div>
+    
+        <hr class="my-4 opacity-25">
+    
+        <!-- Copyright -->
+        <div class="row align-items-center">
+          <div class="col-md-6 text-center text-md-start">
+            <small class="opacity-75">© 2025 Oracle Money Ltd. All rights reserved.</small>
+          </div>
+          <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+            <a href="#" class="footer-link me-3"><small>Terms</small></a>
+            <a href="#" class="footer-link me-3"><small>Privacy</small></a>
+            <a href="#" class="footer-link"><small>Cookies</small></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </section>
+</body>
+
+</html>

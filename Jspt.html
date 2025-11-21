@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <script>
+    let account = {
+        accBalance: JSON.parse(localStorage.getItem('account'))?.accBalance 
+        || 0,
+        fName: JSON.parse(localStorage.getItem("account"))?fName || "",
+        lName: JSON.parse(localStorage.getItem("account"))?.lName ||"",
+        bvn: JSON.parse(localStorage.getItem("account"))?.bvn || "",
+        transactions: JSON.parse(localStorage.getItem("transactions")) ||
+        [] // Load transactions
+    };
+    updatedAmount(),
+    updatedDetails()
+    function updatedDetails() {
+        document.getElementById('names').innerHTML = account.fName + " " +
+        account.lName
+        document.getElementById('bvn').innerHTML = account.bvn
+    }
+
+    function updatedAmount() {
+        document.getElementById('bln').innerHTML = "$" + 
+        Intl.NumberFormat('en-US').format(account.accBalance);
+    }
+
+function trans() {
+    let amount = parseFloat(document.getElementById('amount').value);
+    // Deduct amount
+    account.accBalance -= amount;
+
+    // Record transaction
+    const transaction = {
+        type: "debit",
+        amount: amount,
+        date: new Date().toLocaleString(),
+        balanceAfter: account.accBalance
+    };
+
+    account.transaction.push(transaction);
+    // Save to localStorage
+    localStorage.setItem("account", JSON.stringify(account));
+    localStorage.setItem("transactions", JSON.stringify(account.transaction));
+
+
+     updatedAmount();
+     alert('Transaction successful! New Balance: $${account.accBalance}');
+     }
+
+     displayTransactions()
+     function displayTransactions() {
+        const historyDiv = document.getElementById("transaction-history");
+        historyDiv.innerHTML = "<h3>Transaction History</h3>";
+
+        account.transactions.forEach((trans, index) => {
+            historyDiv.innerHTML += `
+            <div class="transaction">
+                <p><strong>#${index + 1}</strong> |
+                ${trans.type.toUpperCase()}</p>
+                <p>Amount: $${trans.amount}</p>
+                <p>Date: ${trans.date}</p>
+                <p>Balance After: $${trans.balanceAfter}</p>
+                </div> `;
+            
+        });
+     }
+   </script> 
+</body>
+</html>

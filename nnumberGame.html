@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h1>The Storage setItem() Method</h1>
+    <h2>Number: <span id="defNumber"></span></h2>
+    <button onclick="increase()">Increase</button>
+    <h2 id="bankName"></h2>
+
+
+    <script>
+        let bname = localStorage.getItem("name")
+
+        let userName = localStorage.getItem("name")
+        document.getElementById('bankName').innerHTML = userName
+
+    </script>
+</body>
+
+</html>

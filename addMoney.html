@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit</title>
+</head>
+<style>
+
+    #sendContainer {
+        background-color: bisque;
+        width: 300px;
+        padding: 10px;
+        line-height: 30px;
+        border-radius: 10px;
+        box-shadow: 10px 10px 30px green;
+        margin: 20px;
+    }
+</style>
+<body>
+    <div id="sendContainer">
+        <h3>Add Money</h3>
+        <input type="number" id="sendAmount" placeholder="Enter Amount">
+        <input type="button" onclick="credit()" value="Send">
+    </div>
+
+    <script>
+
+let account = {
+    accBalance: JSON.parse(localStorage.getItem("account")).accBalance,
+    accName: JSON.parse(localStorage.getItem("account")).accName,
+    accNumber: JSON.parse(localStorage.getItem("account")).accNumber,
+    bvn: JSON.parse(localStorage.getItem("account")).bvn
+}
+
+let accountBalance = document.getElementById('acBalance');
+let accountName = document.getElementById('acName');
+let accountNumber = document.getElementById('acNumber');
+let accountBVN = document.getElementById('bvnNumber');
+let creAmount;
+
+function credit() {
+    creAmount = parseFloat(document.getElementById('sendAmount').value)
+    account.accBalance += creAmount
+    localStorage.setItem("account", JSON.stringify(account))
+}
+    </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+<h3>Number Game</h3>
+<img src="For Model-Photoroom.png" alt="" width="300px"> <br> <br>
+<h3>Number: <span id="demo">0</span></h3> <br> 
+<button onclick="increaseNum()">Increase</button> 
+<button onclick="decreaseNum()">Decrease</button>
+<button onclick="resetNum()">Reset</button> 
+<button onclick="hideNum()">Hide Number</button> 
+<button onclick="showNum()">Show Number</button>
+
+
+<script>
+
+let number = 0;
+
+function decreaseNum() {
+number--
+document.getElementById('demo').innerHTML = 
+number
+
+  }
+
+function increaseNum() {
+number++
+document.getElementById('demo').innerHTML = 
+number
+
+  }
+
+function resetNum() {
+number=0
+document.getElementById('demo').innerHTML = 
+number
+
+  }
+
+function hideNum() {
+number=0
+document.getElementById('demo').style.display = "none"
+
+  }
+
+
+function showNum() {
+number=0
+document.getElementById('demo').style.display = "initial"
+
+
+  }
+
+</script>
+
+
+</body>
+</html>

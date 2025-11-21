@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       
+       #hisContainer {
+        margin: 15px;
+        font-weight: 600;
+        background-color: beige;
+        width: 300px;
+        line-height: 30px;
+        border-radius: 10px;
+        box-shadow: 12px 12px 30px greenyellow;
+       }
+
+       #smartContainer {
+        background-color: aquamarine;
+        width: 300px;
+        padding: 10px;
+        line-height: 30px;
+        border-radius: 10px;
+        box-shadow: 12px 12px 30px greenyellow;
+        margin: 20px;
+        box-sizing: 20px;
+       }
+
+    </style>
+</head>
+<body>
+<h1> Account History</h1>
+<div id="smartContainer">
+    <input type="text" id="GGname" placeholder="Enter Your Full Name">
+    <input type="number" id="GGname" placeholder="Type Amount">
+    <br>
+    <input type="button" onclick="transact()" value="Send Money">
+</div>
+
+    <h1>Transaction History</h1>
+    <div id="demo">
+    </div>
+
+<script>
+    let datas = JSON.parse(localStorage.getItem("history")) || []
+    let showData = ""
+    data.forEach(displayData)
+
+    function transact() {
+        let info = {
+            type: "Debit",
+            name: "Charley Okocha",
+            debitAmount: 6500,
+            date: new Date().toLocaleString()
+
+        }
+        datas.push(info)
+        localStorage.setItem("history", JSON.stringify(datas))
+    }
+
+    function displayData(data) {
+        showData += ` <div id="history">
+            Type: ${data.type} <br>
+            Name: ${data.name} <br>
+            Debit Amount: ${data.debitAmount} <br>
+            Date: ${data.date} <br>
+            </div>
+            `
+
+    document.getElementById('demo').innerHTML = showData
+
+    }
+</script>
+
+</body>
+</html>

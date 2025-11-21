@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1> JavaScript Pratical</h1>
+<img src="interior benz.jpg" alt="" width="500px"><br>
+<input type="number" id="age"> <button onclick="defaultaro()">Calculate</button>
+
+
+<h3 id="smart"></h3>
+
+
+<script>
+let defaultAge = 18;
+let age;
+let oldAge = 65;
+let youngAge = 17;
+
+function defaultaro() {
+    age = parseInt(document.getElementById('age').value)
+
+if (age < youngAge) {
+document.getElementById("smart").innerHTML = 
+"Call Your Mother"
+}
+
+else if (age > oldAge) {
+document.getElementById('smart').innerHTML = 
+    "Sorry, you're too old"
+}
+
+else if (age > defaultAge) {
+document.getElementById('smart').innerHTML = 
+    "Congratulations man"
+   
+}
+
+else if (age < defaultAge) {
+    document.getElementById('smart').innerHTML = 
+    "Sorry, you're not upto age"
+}
+
+
+else {
+document.getElementById('smart').innerHTML = 
+    "Wrong Input"
+}
+
+}
+</script>
+
+</body>
+</html>
